@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head><title>Temperatura</title></head>
+<body>
+<script type="text/javascript">
+ document.addEventListener("keypress", function(event) { if (event.key === "Enter"){const btn = document.querySelector("#botao1"); btn.click()}})
+ function C_para_F () {
+    var c , f , k
+    c = parseInt(document.getElementById("C_F").value)
+    if (c <= 15)document.body.style.backgroundColor ="Lightblue"
+    else if (c <=22)document.body.style.backgroundColor ="yellow"
+    else if (c > 22)document.body.style.backgroundColor ="red"
+    f = (c * 1.8) + 32
+    document.getElementById("res_CF").value = f.toFixed(2)
+    k = c + 273.15
+    document.getElementById("res_CK").value = k.toFixed(2) 
+   }
+   document.addEventListener("keypress", function(event) { if (event.key === "Enter"){const btn = document.querySelector("#botao2"); btn.click()}})
+ function F_para_C () {
+   var f , c , k
+   f = parseInt(document.getElementById("F_C").value)
+   c = (f - 32) / 1.8
+   document.getElementById("res_FC").value = c.toFixed(2)
+   k = (f - 32) / 1.8 + 273.15
+   document.getElementById("res_FK").value = k.toFixed(2)
+   if (c <= 15)document.body.style.backgroundColor ="Lightblue"
+    else if (c <=22)document.body.style.backgroundColor ="yellow"
+    else if (c > 22)document.body.style.backgroundColor ="red"
+ }
+ document.addEventListener("keypress", function(event) { if (event.key === "Enter"){const btn = document.querySelector("#botao3"); btn.click()}})
+ function K_para_O () {
+   var k , c , f
+   k = parseInt(document.getElementById("C_K").value)
+   c = k - 273.15
+   document.getElementById("res_KC").value = c.toFixed(2)
+   f = 1.8 * (k - 273.15) + 32
+   document.getElementById("res_KF").value = f.toFixed(2)
+   if (c <= 15)document.body.style.backgroundColor ="Lightblue"
+    else if (c <=22)document.body.style.backgroundColor ="yellow"
+    else if (c > 22)document.body.style.backgroundColor ="red"
+ }
+</script>
+<style>table, th, td {border: 1px solid black};</style>
+<center>
+   <br>
+   <br>
+<h1 style="font-size: 300%;">Clique no "Enter para apresentar os resultados</h1>
+<br>
+<br>
+<table>
+   <tr><th colspan="4">Conversão de diferentes medidas de temperatura</th></tr>
+   <tr><th>Conversão</th>
+   <th>Celsuis(°C)</th>
+<th>Fahrenheit (°F)</th>
+<th>Kelvin (K)</th></tr>
+<tr><td style="text-align: center;">°C para °F, K</td>
+<td><input type="number" id="C_F"></td>
+<td><input type="number" id="res_CF" readonly></td>
+<td><input type="number" id="res_CK" readonly></td><button id="botao1" onclick="C_para_F()" hidden></button></tr>
+<tr><td style="text-align: center;">°F para °C, K</td>
+<td><input type="number" id="res_FC" readonly></td>
+<td><input type="number" id="F_C"></td>
+<td><input type="number" id="res_FK" readonly></td><button type="button" onclick="F_para_C()" hidden id="botao2"></button></tr>
+<tr style="text-align: center;"><td>K para °C, °F</td>
+<td><input type="number" id="res_KC" readonly></td>
+<td><input type="number" id="res_KF" readonly></td>
+<td><input type="number" id="C_K"></td><button type="button" onclick="K_para_O ()" id="botao3" hidden></button></tr>
+<tr><td colspan="4"><a href="https://www.infoescola.com/fisica/conversao-de-escalas-termometricas" style="font-size: 120%;">Fonte de Formulas de conversão de temperaturas</a></td></tr>
+</table>
+</center>
+</body>
+</html>
